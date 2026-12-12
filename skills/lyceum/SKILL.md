@@ -128,6 +128,17 @@ Pyramid Principle, Weiss's assertion-evidence talking) adapted for research talk
   the scenario expects them (group meetings and defenses especially — see references). Reviewers
   trust presenters who volunteer limitations.
 
+## Evidence and typography review
+
+Before building, pair each result with its dataset, metric, unit, protocol, denominator and
+source locator. Give computed differences a traceable calculation. Separate reported results
+from proposals, and label demonstrations without inventing a presenter or experimental history.
+Use a finding or a research question as the title. Remove generic promises and repetitive labels.
+Choose a reading order for each page. Reserve emphasis for the evidence needed to interpret it.
+Avoid repeated panels, saturated title strips, decorative glyphs and identical section cards.
+For the default theme use the current [academic blue example](references/academic-blue.md).
+Inspect native renders for hanging punctuation, split numbers, substituted fonts and table wrapping.
+
 ## Chinese academic typography
 
 - **Split-run font rule (the #1 polish lever):** CJK and Latin/digits live in SEPARATE runs —
@@ -135,7 +146,7 @@ Pyramid Principle, Weiss's assertion-evidence talking) adapted for research talk
   `Helvetica Neue`. CJK faces carry mediocre Latin glyphs; mixing registers is the fastest way
   to make a deck look machine-generated. Set the font name explicitly on EVERY run.
 - Large CJK type (≥40pt) is always Bold — regular-weight 雅黑 at display sizes looks thin and
-  washed-out on projectors. Hero numbers use the Latin face, Bold.
+  washed-out on projectors. Use tabular digits in results. Georgia is optional for the cover title and isolated comparisons. Use Cambria for mathematical symbols.
 - Never use 楷体/隶书/艺术字体 for body text; 思源宋体/宋体 titles only in formal or humanities
   contexts. Titles get `charSpacing` 0.5–1; small letter-spaced tags (2–3) are a family motif.
 - CJK runs wrap mid-phrase: give Chinese text boxes ~15% more width than the Latin equivalent

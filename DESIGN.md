@@ -327,7 +327,7 @@ CI（quality.yml）
 ## 7. 质量红线与约定
 
 - **原文件神圣**：用户提供的 deck 与材料默认只读；备份只放同目录，不放 `/tmp`。
-- **不编造**：虚构实验数值必须在页脚/备注标注；示例 `group-meeting-demo` 的全部数值与曲线均为演示数据。
+- **不编造**：虚构实验数值必须在页脚/备注标注；`group-meeting-demo` 的结果来自 Chen 等人的 SimCLR 论文，实验计划单独标注。
 - **诚实坐标**：图表注明单位与非零起点；颜色稳定映射到命名的阶段/系列；单系列不放图例。
 - **重复版式视为缺陷**：不同页面应承担不同研究任务与构图；验收时至少出现 4 种明显不同的页面构图。
 - **QA 是启发式**：ERROR 必改、WARNING 逐条复核；程序化检查不能替代逐页视觉检查与 ghost deck test。
@@ -359,6 +359,6 @@ CI（quality.yml）
 3. **`CANONVAS_IN` 拼写**：源码常量拼写为 `CANONVAS`（非 `CANVAS`），本文沿用源码拼写以免误导检索；是否重命名为待确认。
 4. **`PYTHON` 环境变量的取值约定**：两份 README 原写「Set PYTHON to a different Python interpreter if needed」，但 `package.json` 的 `qa`/`test` 脚本此前未读取该变量。本次通过 `scripts/py.js` 与 `build_demo.js` 使其真正生效，并约定取值可含参数（如 `py -3.12`）。该约定是否与外部调用方的既有设置冲突，待确认。
 5. **CI 未执行视觉渲染**：`quality.yml` 只跑 `npm test` / `build` / `qa`，不调用 `render_powerpoint.ps1`；视觉复核仍是人工步骤。是否在 CI 增加 LibreOffice 渲染待确认。
-6. **示例数值来源**：`group-meeting-demo` 的数值与曲线在 README 中明确为虚构演示；其它示例（主题预览使用 Yu et al., ICRA 2023 的 Fig. 4/5）按 README 引用，本文未独立核验原始论文数值。
+6. **示例数值来源**：`group-meeting-demo` 使用 [Chen et al., ICML 2020](https://proceedings.mlr.press/v119/chen20j.html) 的表 1、5、6、7，注明派生差值与拟议实验；其它示例（主题预览使用 Yu et al., ICRA 2023 的 Fig. 4/5）按 README 引用，本文未独立核验原始论文数值。
 7. **画布取整**：`--json` 中 `canvas_in` 经 `round(..., 2)` 输出为 `[13.33, 7.5]`，而设计常量是 `13.333`；该差异来自显示取整，不影响检查逻辑。
 8. **主题/场景数量**：6 场景、19 主题来自 README 与 `theme-index.md` 的清单；未逐张核对 19 个 PNG 的视觉内容。

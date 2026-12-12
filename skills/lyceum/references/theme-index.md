@@ -51,7 +51,7 @@ G 文献系：纸边笔记 / 暖页批注 / 冷阅审稿
 
 | # | 主题 | 英文名 | 分组 | BG / INK / ACCENT | 适用 |
 |---|---|---|---|---|---|
-| 01 | 学术蓝白 | Academic Blue | 默认兜底 | `FFFFFF` / `174A88` / `B73535` | 通用、白底细描边；未指定时才用 |
+| 01 | 学术蓝白 | Academic Blue | 默认兜底 | `FFFFFF` / `112943` / `1559B5` | 通用、白底细描边；未指定时才用 |
 | 02 | 研纸墨蓝 | Ink Paper | 组会 | `F8F7F3` / `1D3557` / `E07A5F` | 常规组会，暖纸 + 墨蓝阶梯 |
 | 03 | 暖砂陶 | Warm Sand | 组会 | `FDF6EC` / `5C4A32` / `35707C` | 人文 / 社科组，书卷气 |
 | 04 | 夜航实验室 | Midnight Lab | 组会 | `111826` / `93B4D4` / `F0A583` | 晚间线上组会，**唯一深色主题** |
@@ -78,10 +78,9 @@ G 文献系：纸边笔记 / 暖页批注 / 冷阅审稿
 ### 01 学术蓝白（默认兜底）
 
 ```text
-BG/SURFACE FFFFFF   INK 174A88   P_MID 096CA8   P_SOFT EAF3FB
-TEXT 202A35   MUTED 526477   LINE B8CADB
-TEAL 008579   GOLD B87B00   ACCENT B73535
-CHART_RAMP ["174A88","096CA8","648DAE","B6CADC"]
+BG/SURFACE FFFFFF   INK 112943   P_MID 1559B5   P_SOFT EBF3FF
+TEXT 112943    MUTED 496079   LINE CBD7E1   ACCENT A64928
+CHART_RAMP ["93AAC8","5885BF","1559B5"]
 ```
 
 ### 02–04 组会系（基准：研纸墨蓝）

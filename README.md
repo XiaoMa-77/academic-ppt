@@ -10,6 +10,12 @@ Formerly Lyceum. The `lyceum` skill name and installation path remain compatible
 
 </div>
 
+**[Download the PPTX](examples/group-meeting-demo/group-meeting-demo.pptx) · [Preview all nine slides](examples/group-meeting-demo/render/) · [Install the skill](#install-the-skill)**
+
+![SimCLR paper discussion cover](examples/group-meeting-demo/render/slide-1.png)
+
+Open slide 6 in PowerPoint and choose **Edit Data** on the column chart. Both charts have embedded workbooks. Five tables, the method diagram and the text remain editable.
+
 ## Choose two things: scenario + visual style
 
 Every deck is defined by two **independent** choices:
@@ -37,6 +43,8 @@ Any theme can be combined with any scenario skeleton (e.g. an 开题 skeleton in
 | 文献分享 Journal Club | [纸边笔记 / Paper Margin](examples/theme-preview/theme-17.png) · [暖页批注 / Warm Margin](examples/theme-preview/theme-18.png) · [冷阅审稿 / Cool Review](examples/theme-preview/theme-19.png) |
 
 ### Theme previews
+
+Theme 01 shows the earlier palette. The SimCLR example above uses the current Academic Blue layout.
 
 **Every theme name in the table above is a link to its own preview.** All 19 pages use the same
 paper content (Yu et al., *Accelerating Multi-Agent Planning Using Graph Transformers with Bounded
@@ -90,14 +98,13 @@ grid, fonts, density and figure rules that all 19 themes obey.
 
 ## Editable nine-slide example
 
-Topic: contrastive learning for few-shot classification. **All experimental values and curves are
-fictional demonstrations**, labeled in slide footers and notes.
+**How did SimCLR reach 76.5%?** This Chinese reading-group talk redraws Tables 1, 5, 6 and 7 from [Chen et al., ICML 2020](https://proceedings.mlr.press/v119/chen20j.html). Slides 4–7 cite the original experiments. Slide 8 proposes a follow-up that has yet to be run.
 
-| Background → question | Process + explanation | Technical route |
+| Two views | Evaluation protocol | Color distortion |
 |---|---|---|
-| ![Research question](examples/group-meeting-demo/render/slide-2.png) | ![Research content](examples/group-meeting-demo/render/slide-3.png) | ![Technical route](examples/group-meeting-demo/render/slide-4.png) |
-| Method architecture | Results and table | Curve and diagnosis |
-| ![Architecture](examples/group-meeting-demo/render/slide-5.png) | ![Results](examples/group-meeting-demo/render/slide-6.png) | ![Diagnosis](examples/group-meeting-demo/render/slide-7.png) |
+| ![Two views](examples/group-meeting-demo/render/slide-2.png) | ![Evaluation protocol](examples/group-meeting-demo/render/slide-3.png) | ![Color distortion](examples/group-meeting-demo/render/slide-4.png) |
+| Temperature | Model width | Label budget |
+| ![Temperature](examples/group-meeting-demo/render/slide-5.png) | ![Model width](examples/group-meeting-demo/render/slide-6.png) | ![Label budget](examples/group-meeting-demo/render/slide-7.png) |
 
 [Download PPTX](examples/group-meeting-demo/group-meeting-demo.pptx) ·
 [Build script](examples/group-meeting-demo/build_demo.js) ·
@@ -120,7 +127,7 @@ Chart data is embedded in workbooks and recorded in the corresponding slide note
 | Page composition | Which figure explains that page's claim | Name the composition in the prompt, or let the agent plan it from [`academic-blue.md`](skills/lyceum/references/academic-blue.md) |
 | Theme | Palette, paper, cards, cover, chart ramp, motif colors | Name a theme from the 19-theme table — **this never changes the layout** |
 
-### The six compositions in the example grid
+### Additional layout options
 
 | Composition | Best for | Prompt keywords |
 |---|---|---|

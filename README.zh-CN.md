@@ -10,6 +10,12 @@
 
 </div>
 
+**[下载组会 PPTX](examples/group-meeting-demo/group-meeting-demo.pptx) · [逐页预览](examples/group-meeting-demo/render/) · [生成脚本](examples/group-meeting-demo/build_demo.js)**
+
+![SimCLR 论文精读封面](examples/group-meeting-demo/render/slide-1.png)
+
+在 PowerPoint 中打开第 6 页，右键柱状图选择“编辑数据”，就能检查或修改三种模型宽度的结果。全稿包含 2 张原生图表、5 张原生表格和可编辑的方法图。原论文结果与实验提案分开标注。
+
 ## 先选两件事：场景 + 视觉主题
 
 一份 PPT 由两个**互相独立**的选择决定：
@@ -33,6 +39,8 @@
 | 文献分享 | [纸边笔记 / Paper Margin](examples/theme-preview/theme-17.png) · [暖页批注 / Warm Margin](examples/theme-preview/theme-18.png) · [冷阅审稿 / Cool Review](examples/theme-preview/theme-19.png) |
 
 ### 主题预览（每套一页，点开看大图）
+
+主题 01 的缩略图保留早期配色，当前学术蓝白排版以本页的 SimCLR 示例为准。
 
 **上表里每个主题名都是链接，直接指向对应效果图。** 19 页使用同一篇论文内容（Yu et al.,
 *Accelerating Multi-Agent Planning Using Graph Transformers with Bounded Suboptimality*, ICRA 2023；
@@ -85,20 +93,20 @@
 
 ## 9 页可编辑示例
 
-示例题目：小样本分类与对比学习（视觉用的是默认学术蓝白）。**所有研究数据和曲线均为虚构演示**，页脚和备注均有标识。
+**SimCLR 的 76.5% 是怎么得到的？** 这份组会报告重新绘制了 [Chen 等人发表于 ICML 2020 的论文](https://proceedings.mlr.press/v119/chen20j.html) 中的图表。第 4–7 页分别取自表 1、5、6、7，数据和出处写入讲者备注。第 8 页是尚未执行的复现实验提案。
 
-| 背景 → 科学问题 | 左流程、右论证 | 横向技术路线 |
+| 双视图与表征 | 评估协议 | 颜色扰动 |
 |---|---|---|
-| ![研究背景](examples/group-meeting-demo/render/slide-2.png) | ![研究内容](examples/group-meeting-demo/render/slide-3.png) | ![技术路线](examples/group-meeting-demo/render/slide-4.png) |
-| 方法架构 | 结果图表 | 曲线与排查链 |
-| ![方法架构](examples/group-meeting-demo/render/slide-5.png) | ![实验比较](examples/group-meeting-demo/render/slide-6.png) | ![问题分析](examples/group-meeting-demo/render/slide-7.png) |
+| ![双视图与表征](examples/group-meeting-demo/render/slide-2.png) | ![评估协议](examples/group-meeting-demo/render/slide-3.png) | ![颜色扰动](examples/group-meeting-demo/render/slide-4.png) |
+| 温度消融 | 模型宽度 | 有限标签 |
+| ![温度消融](examples/group-meeting-demo/render/slide-5.png) | ![模型宽度](examples/group-meeting-demo/render/slide-6.png) | ![有限标签](examples/group-meeting-demo/render/slide-7.png) |
 
 [下载完整 PPTX](examples/group-meeting-demo/group-meeting-demo.pptx) ·
 [生成脚本](examples/group-meeting-demo/build_demo.js) ·
 [全部页面预览](examples/group-meeting-demo/render/)
 
 文字为文本框，示意图为形状与连线，数据图表内嵌工作簿，表格可直接修改。
-图表原始演示数值存放在对应页备注中。
+原论文图表数值存放在对应页备注中。
 
 ## 怎么做出预览图里的这些版式
 
@@ -113,7 +121,7 @@
 | 单页构图 | 这一页用哪张图解释哪个结论 | 在请求里点名构图，或让 agent 按 [`academic-blue.md`](skills/lyceum/references/academic-blue.md) 规划 |
 | 主题 | 只改配色、纸底、卡片、封面、图表色阶、标志图形颜色 | 从 19 套里点名 —— **主题名不改变版式** |
 
-### 六宫格里的 6 种构图
+### 可按需指定的其他构图
 
 | 构图 | 适合表达 | 提示词关键词 |
 |---|---|---|

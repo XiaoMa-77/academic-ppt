@@ -213,6 +213,17 @@ def check_slide(idx: int, slide, issues: list[Issue], canvas_in: tuple[float, fl
         if sh.width < 0 or sh.height < 0:
             issues.append(Issue("ERROR", "geometry", idx,
                 f"'{sh.name}' has negative width/height — invalid DrawingML extent"))
+    # Missing relationship IDs can prevent native PowerPoint from opening a
+    # package even if python-pptx can read all its shapes. Empty IDs are legal
+    # on action-only links such as "next slide".
+    rel_ns = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
+    for element in slide._element.iter():
+        for attr in ("id", "embed", "link"):
+            ref = element.get(rel_ns + attr)
+            if ref and ref not in slide.part.rels:
+                issues.append(Issue("ERROR", "xml", idx,
+                    f"unresolved slide relationship {ref!r}"))
+
     for paragraph in slide._element.findall(
         ".//{http://schemas.openxmlformats.org/drawingml/2006/main}p"
     ):

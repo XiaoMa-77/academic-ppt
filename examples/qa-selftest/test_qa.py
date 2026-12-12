@@ -129,6 +129,21 @@ class DensityTests(unittest.TestCase):
 
 
 class CompatibilityTests(unittest.TestCase):
+    def test_unresolved_hyperlink_is_an_error(self):
+        _, target = slide()
+        text(target, 'Source')
+        run = target.shapes[0].text_frame.paragraphs[0].runs[0]
+        run.hyperlink.address = 'https://example.org/paper'
+        issues = []
+        qa.check_slide(1, target, issues, (13.333, 7.5))
+        self.assertFalse([issue for issue in issues if issue.kind == 'xml'])
+        link = target._element.find('.//a:hlinkClick', NS)
+        link.set('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id',
+                 'rIdundefined')
+        qa.check_slide(1, target, issues, (13.333, 7.5))
+        self.assertTrue(any(issue.level == 'ERROR' and 'rIdundefined' in issue.detail
+                            for issue in issues))
+
     def test_negative_extents_are_errors(self):
         _, target = slide()
         shape = target.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(1), Inches(2), Inches(2), Inches(1))

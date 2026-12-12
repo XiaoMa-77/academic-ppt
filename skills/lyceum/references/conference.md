@@ -1,6 +1,8 @@
 # Scenario · 学术会议报告 (Conference Talk)
 
-> **Default visual style:** read [academic-blue.md](academic-blue.md). Use this file for scenario structure and research content. The named palettes, cover treatments and card layouts below are optional legacy themes; they do not override the shared white/blue style or its figure and density guidance.
+> 先按[通用构图与信息取舍](page-design.md)组织页面，主题按[主题索引](theme-index.md)选择。下文旧模板中的示例字号、装饰和固定位置仅供参考。
+>
+> 让后排观众能看懂一个关键对照。保留贡献对应的机制、相同协议下的基线和一条代价。把次要指标移到备份页，台上不用解释每一个格子。
 
 An oral or spotlight presentation at a peer-reviewed venue (NeurIPS / CVPR / ACM / IEEE…).
 The audience is 50–500 domain-adjacent researchers who do NOT know your prior group meetings;

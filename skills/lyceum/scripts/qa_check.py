@@ -116,15 +116,23 @@ def academic_metrics(slide, idx: int, issues: list[Issue]) -> dict:
     body = [sh for sh in iter_shapes(slide.shapes)
             if sh.shape_type != 6 and 1.45 <= sh.top / EMU_PER_IN < 6.95]
     texts = []
+    prose_chars = 0
+    small_cells = 0
     charts = tables = pictures = connectors = nodes = 0
     for sh in body:
         if getattr(sh, "has_text_frame", False):
             texts.append(sh.text_frame.text)
+            prose_chars += len(re.sub(r"\s+", "", sh.text_frame.text))
         if getattr(sh, "has_chart", False):
             charts += 1
         if getattr(sh, "has_table", False):
             tables += 1
-            texts.extend(cell.text for row in sh.table.rows for cell in row.cells)
+            for row in sh.table.rows:
+                for cell in row.cells:
+                    texts.append(cell.text)
+                    if any(run.text.strip() and _run_font_pt(run, 16) < 14
+                           for para in cell.text_frame.paragraphs for run in para.runs):
+                        small_cells += 1
         area = sh.width * sh.height / EMU_PER_IN ** 2
         if sh.shape_type == 13 and area >= 0.8:
             pictures += 1
@@ -140,7 +148,7 @@ def academic_metrics(slide, idx: int, issues: list[Issue]) -> dict:
             ".//{http://schemas.openxmlformats.org/drawingml/2006/main}tailEnd"
         )
         has_arrow = any(end.get("type") not in {None, "none"} for end in arrow_ends)
-        if is_line and (sh.shape_type == 9 or has_arrow):
+        if is_line and (has_arrow or (sh.shape_type == 9 and sh.height > 0)):
             connectors += 1
         if sh.shape_type == 1 and not is_line and 0.1 <= area <= 30:
             nodes += 1
@@ -149,15 +157,27 @@ def academic_metrics(slide, idx: int, issues: list[Issue]) -> dict:
     exhibit = bool(charts or tables or pictures or diagram_candidate)
     exempt = role in {"cover", "agenda", "divider", "references", "discussion", "closing"}
     if not exempt:
+        if small_cells:
+            issues.append(Issue("WARNING", "table-font", idx,
+                f"{small_cells} table cells contain explicit type below 14pt. "
+                "Remove secondary columns or split the comparison before shrinking text."))
+        if (charts or tables or pictures) and prose_chars < 20:
+            issues.append(Issue("INFO", "interpretation", idx,
+                "Little text outside the exhibit. Check whether the title or caption "
+                "explains the comparator, observation and limitation."))
+        if charts and not re.search(r"\d", re.sub(r"(?im)^(?:Lyceum role|source):.*$", "", notes)):
+            issues.append(Issue("INFO", "chart-notes", idx,
+                "No numbers detected in notes. Preserve chart data, units and a source locator."))
         if chars < 80 and not exhibit:
             issues.append(Issue("WARNING", "density", idx,
                 f"body has only {chars} native characters and no exhibit candidate; "
                 "consider merging or adding sourced explanation"))
-        if not exhibit:
+        if not exhibit and role not in {"reading", "derivation"}:
             issues.append(Issue("WARNING", "exhibit", idx,
                 "no substantive-size image, native chart/table or diagram candidate; "
                 "review whether this research task needs a figure"))
-    return {"slide": idx, "role": role, "body_chars": chars, "charts": charts,
+    return {"slide": idx, "role": role, "body_chars": chars, "prose_chars": prose_chars,
+            "small_table_cells": small_cells, "charts": charts,
             "tables": tables, "pictures": pictures, "diagram_candidate": diagram_candidate}
 
 
@@ -372,7 +392,7 @@ def main() -> int:
         print(f"\n== Lyceum QA · {len(prs.slides._sldIdLst)} slides · "
               f"{len(errors)} error(s), {len(warns)} warning(s) ==")
         for item in metrics:
-            print(f"  slide {item['slide']}: {item['body_chars']} body chars, "
+            print(f"  slide {item['slide']}: {item['body_chars']} body chars ({item['prose_chars']} outside tables), "
                   f"{item['charts']} chart(s), {item['tables']} table(s), "
                   f"{item['pictures']} picture(s), "
                   f"diagram candidate={item['diagram_candidate']}")

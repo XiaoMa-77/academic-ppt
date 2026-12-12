@@ -93,7 +93,35 @@ class DensityTests(unittest.TestCase):
                                 Inches(8), Inches(4), data)
         result, kinds = metrics(target)
         self.assertEqual(result['charts'], 1)
-        self.assertFalse(kinds)
+        issues = []
+        qa.academic_metrics(target, 1, issues)
+        self.assertEqual(kinds, {'interpretation', 'chart-notes'})
+        self.assertTrue(all(i.level == 'INFO' for i in issues))
+
+    def test_table_cells_cannot_mask_missing_explanation(self):
+        _, target = slide()
+        table = target.shapes.add_table(3, 2, Inches(1), Inches(2), Inches(9), Inches(3)).table
+        for cell in table.iter_cells():
+            cell.text = 'Measurement by study group'
+        table.cell(1, 1).text_frame.paragraphs[0].runs[0].font.size = Pt(11)
+        result, kinds = metrics(target)
+        self.assertGreater(result['body_chars'], 80)
+        self.assertEqual(result['prose_chars'], 0)
+        self.assertEqual(result['small_table_cells'], 1)
+        self.assertIn('table-font', kinds)
+        self.assertIn('interpretation', kinds)
+        text(target, 'The control group used a different sampling window.', y=5.4)
+        self.assertNotIn('interpretation', metrics(target)[1])
+
+    def test_qualitative_evidence_needs_no_artificial_chart(self):
+        for role in ('reading', 'derivation'):
+            _, target = slide()
+            target.notes_slide.notes_text_frame.text = 'Lyceum role: ' + role
+            text(target, 'A source passage and a reasoned interpretation. ' * 3, h=3)
+            self.assertEqual(metrics(target)[1], set())
+            _, empty = slide()
+            empty.notes_slide.notes_text_frame.text = 'Lyceum role: ' + role
+            self.assertIn('density', metrics(empty)[1])
 
     def test_native_diagram_lines_are_recognized(self):
         _, target = slide()

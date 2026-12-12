@@ -1,6 +1,8 @@
 # Scenario · 组会汇报 (Lab Group Meeting)
 
-> **Default visual style:** read [academic-blue.md](academic-blue.md). Use this file for scenario structure and research content. The named palettes, cover treatments and card layouts below are optional legacy themes; they do not override the shared white/blue style or its figure and density guidance.
+> 先按[通用构图与信息取舍](page-design.md)组织页面，主题按[主题索引](theme-index.md)选择。下文旧模板中的示例字号、装饰和固定位置仅供参考。
+>
+> 实验出现波动时，优先补上同条件的上次结果、这次改变的变量、已排查的原因和希望导师判断的问题。只有一次运行就写明次数，别推断稳定性。
 
 The weekly ritual of every research group. The audience is your advisor and labmates — they know
 the domain, they have seen your last five decks, and their time is sliced across four students

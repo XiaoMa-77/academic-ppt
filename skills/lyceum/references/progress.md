@@ -1,6 +1,8 @@
 # Scenario · 科研进展 / 中期 / 结题汇报 (Project Progress & Final Report)
 
-> **Default visual style:** read [academic-blue.md](academic-blue.md). Use this file for scenario structure and research content. The named palettes, cover treatments and card layouts below are optional legacy themes; they do not override the shared white/blue style or its figure and density guidance.
+> 先按[通用构图与信息取舍](page-design.md)组织页面，主题按[主题索引](theme-index.md)选择。下文旧模板中的示例字号、装饰和固定位置仅供参考。
+>
+> 沿任务书逐项匹配目标、实测、验收凭据和缺口。只给有明确分母的任务计算百分比，其余用已验证、待复核或依赖条件描述。
 
 Reporting a funded project (国家自然科学基金 / 省基金 / 校级课题 / 企业合作) to the panel that
 owns its task book (任务书). This is an **audit genre**: the panel checks delivery against the
@@ -13,7 +15,7 @@ verbatim), English terms in parentheses on first use.
 
 ## What the panel judges
 
-1. 任务书指标完成度 — every committed deliverable has evidence and a percentage.
+1. 任务书指标完成度 — match deliverables to verification records. Quantify progress only when the denominator is known.
 2. 成果的显示度 — papers/patents/software copyrights with full citation info.
 3. 问题与对策 — deviations are disclosed with causes AND recovery plans (surprises are fatal).
 

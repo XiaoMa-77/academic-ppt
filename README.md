@@ -10,11 +10,21 @@ Formerly Lyceum. The `lyceum` skill name and installation path remain compatible
 
 </div>
 
-**[Download the PPTX](examples/group-meeting-demo/group-meeting-demo.pptx) · [Preview all nine slides](examples/group-meeting-demo/render/) · [Install the skill](#install-the-skill)**
+[Install the skill](#install-the-skill) · [Page design](skills/lyceum/references/page-design.md) · [Native layout API](skills/lyceum/references/native-layouts.md) · [Download the nine-slide deck](examples/group-meeting-demo/group-meeting-demo.pptx)
 
-![SimCLR paper discussion cover](examples/group-meeting-demo/render/slide-1.png)
+Give the skill a paper, research notes or an existing deck, plus the audience and speaking time. It chooses a layout for each argument and looks for missing conditions, comparisons, interpretations and limitations in the source material. Unresolved questions stay open.
 
-Open slide 6 in PowerPoint and choose **Edit Data** on the column chart. Both charts have embedded workbooks. Five tables, the method diagram and the text remain editable.
+## Native layout previews
+
+These pages were built with [compose.js](skills/lyceum/scripts/compose.js) and exported by desktop PowerPoint. Click a preview for the full image. The four layouts use the same [SimCLR paper](https://proceedings.mlr.press/v119/chen20j.html) as the separate nine-slide deck.
+
+| Findings and interpretation | Protocol comparison |
+|---|---|
+| [![Findings and interpretation](docs/layouts/chart.png)](docs/layouts/chart.png) | [![Protocol comparison](docs/layouts/table.png)](docs/layouts/table.png) |
+| **Method and constraints** | **Evidence and critique** |
+| [![Method and constraints](docs/layouts/process.png)](docs/layouts/process.png) | [![Evidence and critique](docs/layouts/reading.png)](docs/layouts/reading.png) |
+
+**Try this request**　Use Academic Blue for a 15-minute lab meeting. Check the experimental conditions against my notes, retain negative results, and close with the decision the group needs to make.
 
 ## Choose two things: scenario + visual style
 
@@ -80,23 +90,15 @@ Adjectives like "make it look formal" or "use blue tones" are **not** a theme na
 should ask which one. `theme-index.md` also covers cross-scenario combinations, restyling an
 existing `.pptx`, school templates, and a checklist for verifying the deck did not silently default.
 
-### Shared layout and density contract (applies to every theme)
+### How the skill enriches a page
 
-The four default compositions are:
+The [page design guide](skills/lyceum/references/page-design.md) maps the research question to a composition. Lab meetings bring failed trials into view. Defenses connect each contribution to evidence. Proposals separate prior observations from planned tests. Qualitative arguments and derivations can use text.
 
-- **Technical route:** question → data → method → validation → output, with stage explanations below.
-- **Process and explanation:** a left-hand question/method/output sequence aligned with substantive text.
-- **Background to research question:** task evidence or a case on the left, the resulting gap on the right.
-- **Methods and evidence:** native architecture diagrams, data flows, charts, diagnostic curves, tables, and schedules.
-
-Related findings can share a page. There is no blanket eight-line limit or automatic split for
-multiple subclaims. Plan useful information units and a main figure before building; adapt density
-to the audience and available evidence. Missing results stay missing rather than becoming invented data.
-
-See the shared [design and density contract](skills/lyceum/references/academic-blue.md) for the
-grid, fonts, density and figure rules that all 19 themes obey.
+The optional native helper balances Chinese lines, keeps common units and hyphenated terms together, and flags long passages before inserting a slide. Charts have embedded workbooks and tables retain editable cells.
 
 ## Editable nine-slide example
+
+![Lab meeting cover](examples/group-meeting-demo/render/slide-1.png)
 
 **How did SimCLR reach 76.5%?** This Chinese reading-group talk redraws Tables 1, 5, 6 and 7 from [Chen et al., ICML 2020](https://proceedings.mlr.press/v119/chen20j.html). Slides 4–7 cite the original experiments. Slide 8 proposes a follow-up that has yet to be run.
 
@@ -115,17 +117,7 @@ Chart data is embedded in workbooks and recorded in the corresponding slide note
 
 ## How to get the layouts shown above
 
-> **A theme changes colors only. Layouts are a separate choice.**
-> The 19 theme previews deliberately use one identical page so the palettes can be compared —
-> that is a controlled comparison, not the range of layouts the skill can build. A real deck has
-> different compositions on different pages: see the six-cell example grid above, the nine-slide
-> [`group-meeting-demo`](examples/group-meeting-demo/) deck, or the scenario preview grid below.
-
-| Layer | What it controls | How to request it |
-|---|---|---|
-| Scenario skeleton | Page order, the research task of each page, talk length | Name the genre: 组会 / 会议 / 进展 / 答辩 / 开题 / 文献分享 |
-| Page composition | Which figure explains that page's claim | Name the composition in the prompt, or let the agent plan it from [`academic-blue.md`](skills/lyceum/references/academic-blue.md) |
-| Theme | Palette, paper, cards, cover, chart ramp, motif colors | Name a theme from the 19-theme table — **this never changes the layout** |
+The theme sets the palette. The scenario sets the argument order. The skill chooses compositions from the evidence. Use these keywords for a specific preference.
 
 ### Additional layout options
 
@@ -144,7 +136,7 @@ The 19 theme previews above hold **one layout constant** to compare palettes. Th
 hold **one real 19-page lab-meeting deck** and show six different compositions in it —
 background → question, process + explanation, technical route, method architecture, results and
 table, curve and diagnosis. Only the palette changes between the two grids; the six layouts are
-identical. This is what "theme changes colors, prompts change layouts" means in practice.
+identical.
 
 | 01 学术蓝白 / Academic Blue | 04 夜航实验室 / Midnight Lab (dark) |
 |---|---|
@@ -178,17 +170,6 @@ Visual theme "学院蓝".
 
 Each of the six scenario references defines its own page order — the six cells in the
 "Scenario previews" grid show those skeletons with the palette held constant.
-
-### Common mistakes
-
-- Naming only a theme (`用藏青金`) → colors change, layouts do not.
-- `make it richer / look more designed` → no concrete composition, so nothing changes.
-- Reusing one card grid on every page → violates the shared contract in `academic-blue.md`.
-- Expecting `theme-index.md` to control layout → it only lists palettes and prompt templates.
-
-**Acceptance check:** flip through the finished deck and look for at least four distinct page
-compositions, one substantive figure plus interpretation per content page, and native editable
-charts/tables. If every page looks the same, the prompt did not specify layouts.
 
 ## Six academic scenarios
 
@@ -271,7 +252,7 @@ npm run qa        # programmatic QA with --academic hints
 `build` generates the example and normalizes redundant paragraph properties from PptxGenJS
 while retaining rich text and native objects. `qa` checks text geometry, placeholders, fonts,
 editability, negative extents, known XML faults, and optional academic-density hints.
-`test` discovers `examples/qa-selftest/test_*.py` and runs the offline regression suite —
+`test` checks the native layout helper, then discovers `examples/qa-selftest/test_*.py` and runs the offline regression suite —
 core QA heuristics and threshold boundaries, CLI exit codes and JSON report shapes, plus the
 original deliberately defective fixture. The native render test is opt-in on Windows with
 desktop PowerPoint. See [DESIGN.md](DESIGN.md) for the full test strategy.
@@ -324,6 +305,8 @@ skills/lyceum/
   references/theme-index.md       # 19 themes, tokens, selection rules, prompt templates
   references/academic-blue.md     # Shared grid, density and figure planning (fallback palette)
   references/                    # Six scenario playbooks + their named theme tokens
+  references/page-design.md        # Evidence and composition
+  scripts/compose.js               # Native layout helper
   scripts/qa_check.py             # Programmatic QA and content hints
   scripts/normalize_pptx.py       # Generated DrawingML compatibility pass
   scripts/render_powerpoint.ps1   # Native Windows open and render check

@@ -1,6 +1,8 @@
 # Scenario · 文献分享 / Journal Club (Paper Reading)
 
-> **Default visual style:** read [academic-blue.md](academic-blue.md). Use this file for scenario structure and research content. The named palettes, cover treatments and card layouts below are optional legacy themes; they do not override the shared white/blue style or its figure and density guidance.
+> 先按[通用构图与信息取舍](page-design.md)组织页面，主题按[主题索引](theme-index.md)选择。下文旧模板中的示例字号、装饰和固定位置仅供参考。
+>
+> 在同页区分原作者的证据、读者的解释和仍可争论的地方。保留图表号或原文定位。定性研究可并排放两段短引和相互冲突的解读。
 
 Presenting someone else's paper to your lab (journal club, 论文精读会, seminar). The audience
 mixes juniors who need the tutorial AND seniors who want the critique. The genre is

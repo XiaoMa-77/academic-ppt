@@ -1,6 +1,8 @@
 # Scenario · 开题报告 (Research Proposal Defense)
 
-> **Default visual style:** read [academic-blue.md](academic-blue.md). Use this file for scenario structure and research content. The named palettes, cover treatments and card layouts below are optional legacy themes; they do not override the shared white/blue style or its figure and density guidance.
+> 先按[通用构图与信息取舍](page-design.md)组织页面，主题按[主题索引](theme-index.md)选择。下文旧模板中的示例字号、装饰和固定位置仅供参考。
+>
+> 每个问题配可检验假设、对照设计、判定依据与失败后的替代路径。将已有预实验和拟开展的工作分开，缺少结果时展示采样或分析方案。
 
 Presenting a NOT-yet-done thesis/project plan to a panel that decides whether the route is
 worth three years. The audience is professors who will probe feasibility, novelty, and

@@ -1,6 +1,8 @@
 # Scenario · 学位论文答辩 (Thesis Defense)
 
-> **Default visual style:** read [academic-blue.md](academic-blue.md). Use this file for scenario structure and research content. The named palettes, cover treatments and card layouts below are optional legacy themes; they do not override the shared white/blue style or its figure and density guidance.
+> 先按[通用构图与信息取舍](page-design.md)组织页面，主题按[主题索引](theme-index.md)选择。下文旧模板中的示例字号、装饰和固定位置仅供参考。
+>
+> 把每项贡献与最接近的工作、技术差异、验证位置及适用范围连在一起。证据只支持特定条件时缩小命题。没有系统检索依据时删去“首次”。
 
 The terminal ritual of a degree (本科/硕士/博士). The audience is a defense committee
 (答辩委员会) of 3–7 professors who have read (or skimmed) the thesis, plus a public gallery.

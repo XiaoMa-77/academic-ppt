@@ -215,7 +215,7 @@ python skills/lyceum/scripts/qa_check.py <deck.pptx> [--json] [--info] [--academ
 | Workflow 1–5 | Route → Collect content → Plan outline → Build → QA（双闸门） |
 | Delivery | 输出一个绝对路径 `.pptx` + 3–5 行摘要（场景、主题、页数、待补占位符）；原文件保持不动 |
 
-`examples/qa-selftest/export_png.ps1` 与 `skills/lyceum/scripts/render_powerpoint.ps1` 是 Windows 侧的辅助渲染接口，不属于 Python 自动化链。
+`examples/qa-selftest/export_png.ps1` 与 `skills/lyceum/scripts/render_powerpoint.ps1` 是 Windows 侧的辅助渲染接口。Python 测试可按需调用后者。
 
 ---
 
@@ -320,7 +320,7 @@ CI（quality.yml）
 | 25 | GROUP 内形状 | `iter_frames`/`iter_shapes` 递归检查；注释明确不套用 group 坐标变换，越界判断只基于顶层形状 |
 | 26 | 复杂公式用图片 | 允许，但必须在同页备注写 `Equation source: ...`；此为人工约定，QA 不自动校验 |
 | 27 | Windows 上文件被占用 | `normalize()` 通过同目录临时文件 + `replace()` 规避句柄占用；异常时清理临时文件 |
-| 28 | 视觉渲染检查 | 依赖 Windows PowerPoint 或 LibreOffice，无法在纯离线 CI 中可靠执行；相关测试加跳过标记并说明原因 |
+| 28 | 视觉渲染检查 | Windows 可显式开启桌面 PowerPoint 测试，Linux CI 默认跳过 |
 
 ---
 
@@ -345,7 +345,7 @@ CI（quality.yml）
 | CI | `.github/workflows/quality.yml` | push/PR 自动运行 `npm test` → `npm run build` → `npm run qa`，并保存 PPTX 产物 |
 
 所有新增测试**离线**运行：只使用 `python-pptx` 在内存中构造样例，不访问网络、不调用模型、不需要真实 Office。
-需要 PowerPoint/LibreOffice 的渲染检查不在自动化范围内；对应用例显式加 `@unittest.skip` 并注明原因。
+在 Windows 设置 `LYCEUM_TEST_POWERPOINT=1` 后运行 `npm test`，将从临时子目录打开示例，按幻灯片数量校验 1440×810 的 PNG 文件。默认跳过这项测试。版面美观度、论证和来源仍需人工检查。
 运行方式：`bash scripts/verify.sh`，或单独 `npm test`。
 
 ---

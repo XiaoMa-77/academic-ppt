@@ -1,13 +1,16 @@
 """CLI-level tests for qa_check.py main(): exit codes and report shapes.
 
-Offline only: decks are built in memory with python-pptx and written to a
-temporary directory. No network, model or Office installation is involved.
+CLI fixtures run offline. Set LYCEUM_TEST_POWERPOINT=1 on Windows for the
+optional native rendering check of the example deck.
 """
 from __future__ import annotations
 
 import importlib.util
 import io
 import json
+import os
+import shutil
+import subprocess
 from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 import sys
@@ -144,13 +147,37 @@ class ReportShapeTests(unittest.TestCase):
         self.assertIn('canvas is', with_info)
 
 
-@unittest.skip('render_powerpoint.ps1 需要 Windows PowerPoint；离线/CI 环境不可用，视觉复核是人工步骤')
+@unittest.skipUnless(
+    os.environ.get('LYCEUM_TEST_POWERPOINT') == '1',
+    'Set LYCEUM_TEST_POWERPOINT=1 on Windows with desktop PowerPoint installed',
+)
 class RenderGateTests(unittest.TestCase):
-    def test_render_powerpoint_is_available(self):
-        # Intentionally skipped: this repository's render step requires a real
-        # PowerPoint install on Windows (or a LibreOffice/pdftoppm toolchain),
-        # neither of which is part of the offline Python test contract.
-        self.fail('render gate is not part of the offline test suite')
+    def test_render_example_from_changed_directory(self):
+        from PIL import Image
+
+        deck = ROOT / 'examples/group-meeting-demo/group-meeting-demo.pptx'
+        renderer = SCRIPTS / 'render_powerpoint.ps1'
+        shell = shutil.which('pwsh') or shutil.which('powershell')
+        self.assertIsNotNone(shell, 'PowerShell is required for the native rendering check')
+        with tempfile.TemporaryDirectory() as tmp:
+            # Set-Location changes PowerShell's location independently of the process cwd.
+            workspace = Path(tmp) / 'slide review'
+            workspace.mkdir()
+            subprocess.run(
+                [shell, '-NoProfile', '-NonInteractive', '-Command',
+                 "$ErrorActionPreference = 'Stop'; Set-Location -LiteralPath 'slide review'; "
+                 "& $env:RENDER_SCRIPT -DeckPath $env:RENDER_DECK -OutDir 'render'"],
+                env={**os.environ, 'RENDER_SCRIPT': str(renderer), 'RENDER_DECK': str(deck)},
+                cwd=tmp, check=True, timeout=120,
+            )
+            output = workspace / 'render'
+            count = len(Presentation(str(deck)).slides)
+            self.assertGreater(count, 0)
+            self.assertEqual(len(list(output.glob('slide-*.png'))), count)
+            for index in range(1, count + 1):
+                with Image.open(output / f'slide-{index}.png') as image:
+                    self.assertEqual(image.size, (1440, 810))
+                    image.verify()
 
 
 if __name__ == '__main__':

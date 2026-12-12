@@ -273,8 +273,8 @@ while retaining rich text and native objects. `qa` checks text geometry, placeho
 editability, negative extents, known XML faults, and optional academic-density hints.
 `test` discovers `examples/qa-selftest/test_*.py` and runs the offline regression suite —
 core QA heuristics and threshold boundaries, CLI exit codes and JSON report shapes, plus the
-original deliberately defective fixture. One rendering check is explicitly skipped because it
-needs a real PowerPoint install; see [DESIGN.md](DESIGN.md) for the full test strategy.
+original deliberately defective fixture. The native render test is opt-in on Windows with
+desktop PowerPoint. See [DESIGN.md](DESIGN.md) for the full test strategy.
 GitHub Actions rebuilds the deck, runs QA and tests, and uploads the generated PPTX.
 
 For a different output path:
@@ -290,7 +290,17 @@ an image-size override selects the patched parser version.
 
 ## Render and inspect
 
-With PowerPoint installed on Windows:
+With desktop PowerPoint installed on Windows, verify the example in a temporary folder.
+The test checks every PNG and its dimensions after changing directories. Run it after
+`npm run build` to check a newly generated deck.
+
+```powershell
+$env:LYCEUM_TEST_POWERPOINT = '1'
+npm test
+```
+
+To keep the rendered images, run the following from the repository root. Relative output
+paths follow the current PowerShell location.
 
 ```powershell
 ./skills/lyceum/scripts/render_powerpoint.ps1 `

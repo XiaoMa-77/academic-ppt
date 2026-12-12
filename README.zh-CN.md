@@ -257,8 +257,8 @@ npm run qa        # 程序化 QA，附带 --academic 密度与图示提示
 - `qa` 检查溢出、越界、文本重叠、占位符、字体、可编辑性和已知 XML 兼容性问题；
   `--academic` 同时输出正文量、图表/表格/图片和流程图候选提示。
 - `test` 自动发现 `examples/qa-selftest/test_*.py`，运行离线回归套件：QA 核心启发式与阈值边界、
-  CLI 退出码与 JSON 报告结构，以及原有负向夹具。其中 1 项渲染检查显式跳过，因为它需要真实
-  PowerPoint；完整测试策略见 [DESIGN.md](DESIGN.md)。
+  CLI 退出码与 JSON 报告结构，以及原有负向夹具。Windows 桌面版 PowerPoint 的渲染检查可按下节启用。
+  完整测试策略见 [DESIGN.md](DESIGN.md)。
 - GitHub Actions 在推送和 PR 时重建示例、运行 QA 与回归测试，并保存 PPTX 构建产物。
 
 自定义输出位置：
@@ -273,7 +273,14 @@ node examples/group-meeting-demo/build_demo.js /path/to/output.pptx
 
 ## 渲染与视觉复核
 
-Windows 安装 PowerPoint 后：
+Windows 安装桌面版 PowerPoint 后，可在 `npm run build` 后启用原生渲染测试。测试切换到临时子目录，逐页检查导出图片的数量、尺寸和文件完整性。
+
+```powershell
+$env:LYCEUM_TEST_POWERPOINT = '1'
+npm test
+```
+
+要保留指定位置的预览图，可在仓库根目录运行下面的命令。相对输出路径以当前 PowerShell 目录为准。
 
 ```powershell
 ./skills/lyceum/scripts/render_powerpoint.ps1 `

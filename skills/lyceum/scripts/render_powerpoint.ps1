@@ -6,7 +6,8 @@ param(
 # Native Windows verification. Fail on an unreadable deck or failed export.
 $ErrorActionPreference = 'Stop'
 $deckAbsolute = (Resolve-Path -LiteralPath $DeckPath).Path
-$outputAbsolute = [IO.Path]::GetFullPath($OutDir)
+# Resolve against the caller's PowerShell location even after Set-Location.
+$outputAbsolute = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutDir)
 New-Item -ItemType Directory -Force -Path $outputAbsolute | Out-Null
 $alreadyRunning = @(Get-Process POWERPNT -ErrorAction SilentlyContinue).Count -gt 0
 $application = $null

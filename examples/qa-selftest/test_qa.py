@@ -179,6 +179,23 @@ class CompatibilityTests(unittest.TestCase):
             qa.check_slide(1, target, issues, (13.333, 7.5))
             self.assertFalse([i for i in issues if i.kind == 'xml'])
 
+    def test_indentation_does_not_change_paragraph_properties(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'formatted.pptx'
+            members = self.duplicate_package(path)
+            name = 'ppt/slides/slide1.xml'
+            root = etree.fromstring(members[name])
+            root.find('.//a:pPr', NS).tail = '\n    '
+            members[name] = etree.tostring(root)
+            with ZipFile(path, 'w') as package:
+                package.comment = b'build metadata'
+                for key, data in members.items():
+                    package.writestr(key, data)
+            self.assertEqual(normalizer.normalize(path), 1)
+            with ZipFile(path) as package:
+                self.assertEqual(package.comment, b'build metadata')
+            self.assertEqual(Presentation(path).slides[0].shapes[0].text, '中文 ABC 123')
+
     def test_conflicting_properties_leave_original_untouched(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / 'generated.pptx'

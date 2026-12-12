@@ -31,9 +31,9 @@ def normalize(path: Path) -> int:
                 props = paragraph.findall("a:pPr", NS)
                 if len(props) <= 1:
                     continue
-                first = etree.tostring(props[0])
+                first = etree.tostring(props[0], with_tail=False)
                 if paragraph[0] is not props[0] or any(
-                    etree.tostring(prop) != first for prop in props[1:]
+                    etree.tostring(prop, with_tail=False) != first for prop in props[1:]
                 ):
                     raise ValueError(f"conflicting paragraph properties in {name}")
                 for prop in props[1:]:
@@ -49,8 +49,10 @@ def normalize(path: Path) -> int:
             temporary = Path(tmp.name)
         try:
             with ZipFile(temporary, "w") as output:
+                output.comment = source.comment
                 for member in source.infolist():
-                    output.writestr(member, replacements.get(member.filename, source.read(member)))
+                    data = replacements.get(member.filename)
+                    output.writestr(member, source.read(member) if data is None else data)
             # Release the source handle before replacing on Windows.
         except BaseException:
             temporary.unlink(missing_ok=True)

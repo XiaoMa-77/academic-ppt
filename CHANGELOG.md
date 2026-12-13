@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-13
+
+### Changed
+
+- **Unified Beamer Metropolis visual architecture**: Replaced sparse white-void layouts with a slim dark top navigation chrome (`0.42"` + `2.5pt` accent bar), compact `23pt` serif titles, high-density structured rectangular panels, authentic LaTeX `booktabs` three-line tables, framed left-accent takeaway callout strips, and academic citation footers.
+- **Editorial Academic Typography (`FONT_PRESETS`)**: Replaced oversized `20pt+` Microsoft YaHei / Segoe UI body text with `Noto Serif SC SemiBold` headings, compact `13.5–14.5pt` `Noto Sans SC` body/cards/tables, and `Cambria` / `Times New Roman` for math variables, KPI figures, and tabular numerals — plus `office-classic` (`STZhongsong` + `Microsoft YaHei`) and `modern-sans` presets.
+- **Rebuilt Paper Presentation Demo (`examples/group-meeting-demo/`)** and refreshed all desktop PowerPoint layout previews in `docs/layouts/`.
+
+### Added
+
+- **4 new first-class native editable layouts in `compose.js`**: `addCoverSlide` (`cover` with right-hand 3-point overview card), `roadmap` (solid baseline vs. dashed proposed innovations + dashed Plan B branch), `timeline` (editable Gantt chart with milestone diamonds), and `questions` (umbrella scientific problem decomposing into numbered cards with verification criteria).
+- **Grant / Research Proposal Demo (`examples/proposal-demo/`)**: 6-slide proposal showcase integrated into CI (`npm run build:proposal && npm run qa:proposal`).
+- **Built-in `THEMES` registry** in `compose.js` and hardened `wrapCjk()` punctuation/math protection (`)`, `]`, `/`, `λ = 0`, `(×2)`).
+
+### Fixed
+
+- Enforced integer OOXML chart schema values (`lineDataSymbolSize: 6`, `lineSize: 2`) so native line charts open cleanly without repair prompts in desktop Microsoft PowerPoint.
+
 ## [1.2.0] - 2026-12-13
 
 ### Added

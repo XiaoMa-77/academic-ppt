@@ -14,19 +14,29 @@
 
 </div>
 
-[安装技能](#安装技能) · [页面设计规则](skills/lyceum/references/page-design.md) · [原生排版接口](skills/lyceum/references/native-layouts.md) · [下载九页组会示例](examples/group-meeting-demo/group-meeting-demo.pptx)
+[安装技能](#安装技能) · [页面与字体规范](skills/lyceum/references/page-design.md) · [原生排版接口](skills/lyceum/references/native-layouts.md) · [论文汇报示例 (.pptx)](examples/group-meeting-demo/group-meeting-demo.pptx) · [项目申报示例 (.pptx)](examples/proposal-demo/proposal-demo.pptx)
 
-把论文、记录或已有 PPT 交给技能，说明听众和时长。它会根据材料选择构图，补上有依据的实验条件、比较、解释和限制。材料缺失时保留问题，避免补造数据。支持组会、会议、进展、答辩、开题和文献分享。
+把论文、基金申报书、实验记录或已有 PPT 交给技能，说明听众和时长。**Lyceum v2.0** 全面重构为 **Beamer Metropolis 理性高密度极简风**（极窄深色学术顶栏、硬朗细框科研面板、LaTeX `booktabs` 规范三线表、底部左竖线核心结论条）与 **出版级中英混排字体体系**（标题 `思源宋体 SemiBold` + 正文 `思源黑体` 14–15 pt + 西文/公式/表格数值 `Cambria` / `Times New Roman`，支持一键切换 `华文中宋` / `微软雅黑` 纯 Office 零依赖预设）。
 
-## 技能排版实图
+## v2.0 实机 PowerPoint 排版实图（8 大原生可编辑版式）
 
-以下四页使用 [compose.js](skills/lyceum/scripts/compose.js) 排版，由桌面版 PowerPoint 导出。点击查看原图。内容取自 [SimCLR 原论文](https://proceedings.mlr.press/v119/chen20j.html)，用同一材料展示不同论证方式。九页组会示例单独提供。
+以下 8 页全部由 [compose.js](skills/lyceum/scripts/compose.js) 直接生成，经桌面版 Microsoft PowerPoint 实机导出（点击查看大图）。支持组会、顶会 Oral、项目申报/开题、中期进展、学位答辩与文献精读。
 
-| 结果与解释 | 协议对照 |
+### 论文汇报与实验分析版式（SimCLR · ICML 2020 示例）
+
+| 学术封面（`cover`） | 方法管线与公式标注（`process`） |
 |---|---|
-| [![结果与解释](docs/layouts/chart.png)](docs/layouts/chart.png) | [![协议对照](docs/layouts/table.png)](docs/layouts/table.png) |
-| **方法流程** | **原文与解读** |
-| [![方法流程](docs/layouts/process.png)](docs/layouts/process.png) | [![原文与解读](docs/layouts/reading.png)](docs/layouts/reading.png) |
+| [![学术封面](docs/layouts/cover.png)](docs/layouts/cover.png) | [![方法管线](docs/layouts/process.png)](docs/layouts/process.png) |
+| **主图 + KPI 量化解读（`chart`）** | **规范学术三线表（`table`）** |
+| [![主图与KPI解读](docs/layouts/chart.png)](docs/layouts/chart.png) | [![规范学术三线表](docs/layouts/table.png)](docs/layouts/table.png) |
+
+### 项目申报、开题答辩与深度讨论版式
+
+| 科学问题拆解（`questions`） | 技术路线 + Plan B 标注（`roadmap`） |
+|---|---|
+| [![科学问题拆解](docs/layouts/questions.png)](docs/layouts/questions.png) | [![技术路线与PlanB](docs/layouts/roadmap.png)](docs/layouts/roadmap.png) |
+| **研究计划甘特图与里程碑（`timeline`）** | **双栏证据与局限剖析（`reading`）** |
+| [![研究计划甘特图](docs/layouts/timeline.png)](docs/layouts/timeline.png) | [![双栏证据与局限剖析](docs/layouts/reading.png)](docs/layouts/reading.png) |
 
 **试着这样说**　用默认学术蓝白，帮我改进这份组会报告。读者是本组研究生，报告 15 分钟。结合原始记录补足每项对照的条件和局限，保留失败实验，把需要讨论的选择放在最后。
 

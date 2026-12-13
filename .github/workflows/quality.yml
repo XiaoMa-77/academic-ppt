@@ -1,9 +1,9 @@
 name: Academic PPT quality
 
-on: [push, pull_request]
-
-permissions:
-  contents: read
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 jobs:
   editable-example:
@@ -17,12 +17,18 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-qa.txt
       - run: npm ci
       - run: python -m pip install -r requirements-qa.txt
       - run: npm test
       - run: npm run build
       - run: npm run qa
+      - run: npm run build:proposal
+      - run: npm run qa:proposal
       - uses: actions/upload-artifact@v4
         with:
-          name: academic-ppt-example
-          path: examples/group-meeting-demo/group-meeting-demo.pptx
+          name: academic-ppt-examples
+          path: |
+            examples/group-meeting-demo/group-meeting-demo.pptx
+            examples/proposal-demo/proposal-demo.pptx

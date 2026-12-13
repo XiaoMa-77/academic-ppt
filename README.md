@@ -14,19 +14,29 @@ Formerly Lyceum. The `lyceum` skill name and installation path remain compatible
 
 </div>
 
-[Install the skill](#install-the-skill) · [Page design](skills/lyceum/references/page-design.md) · [Native layout API](skills/lyceum/references/native-layouts.md) · [Download the nine-slide deck](examples/group-meeting-demo/group-meeting-demo.pptx)
+[Install the skill](#install-the-skill) · [Page design](skills/lyceum/references/page-design.md) · [Native layout API](skills/lyceum/references/native-layouts.md) · [Paper Demo (.pptx)](examples/group-meeting-demo/group-meeting-demo.pptx) · [Proposal Demo (.pptx)](examples/proposal-demo/proposal-demo.pptx)
 
-Give the skill a paper, research notes or an existing deck, plus the audience and speaking time. It chooses a layout for each argument and looks for missing conditions, comparisons, interpretations and limitations in the source material. Unresolved questions stay open.
+Give the skill a paper, grant proposal notes, or an existing deck, plus the audience and speaking time. **Lyceum v2.0** unifies every slide around a **Beamer Metropolis rational high-density chrome** (slim dark top navigation bar, sharp rectangular panels, LaTeX `booktabs` three-line tables, framed takeaway callout strip) paired with **editorial academic typography** (`Noto Serif SC SemiBold` titles + `Noto Sans SC` 14–15 pt body + `Cambria` / `Times New Roman` math & tabular numerals, with zero-dependency `STZhongsong` / `Microsoft YaHei` fallback).
 
-## Native layout previews
+## Native layout previews (v2.0 · Desktop PowerPoint renders)
 
-These pages were built with [compose.js](skills/lyceum/scripts/compose.js) and exported by desktop PowerPoint. Click a preview for the full image. The four layouts use the same [SimCLR paper](https://proceedings.mlr.press/v119/chen20j.html) as the separate nine-slide deck.
+All 8 layouts below are generated directly by [compose.js](skills/lyceum/scripts/compose.js) (`addCoverSlide` + 7 `addContentSlide` kinds) and exported by desktop Microsoft PowerPoint. Click any preview for the full 1440×810 render.
 
-| Findings and interpretation | Protocol comparison |
+### Paper & Conference Presentation Layouts (SimCLR, ICML 2020)
+
+| Metropolis Cover (`cover`) | Method Pipeline (`process`) |
 |---|---|
-| [![Findings and interpretation](docs/layouts/chart.png)](docs/layouts/chart.png) | [![Protocol comparison](docs/layouts/table.png)](docs/layouts/table.png) |
-| **Method and constraints** | **Evidence and critique** |
-| [![Method and constraints](docs/layouts/process.png)](docs/layouts/process.png) | [![Evidence and critique](docs/layouts/reading.png)](docs/layouts/reading.png) |
+| [![Metropolis Cover](docs/layouts/cover.png)](docs/layouts/cover.png) | [![Method Pipeline](docs/layouts/process.png)](docs/layouts/process.png) |
+| **Chart + KPI Panel (`chart`)** | **Booktabs Three-Line Table (`table`)** |
+| [![Chart and KPI Panel](docs/layouts/chart.png)](docs/layouts/chart.png) | [![Booktabs Three-Line Table](docs/layouts/table.png)](docs/layouts/table.png) |
+
+### Grant Proposal, Opening Defense & Evidence Layouts
+
+| Scientific Problem Matrix (`questions`) | Technical Roadmap + Plan B (`roadmap`) |
+|---|---|
+| [![Scientific Problem Matrix](docs/layouts/questions.png)](docs/layouts/questions.png) | [![Technical Roadmap with Plan B](docs/layouts/roadmap.png)](docs/layouts/roadmap.png) |
+| **Research Plan Gantt (`timeline`)** | **Framed Evidence & Critique (`reading`)** |
+| [![Research Plan Gantt](docs/layouts/timeline.png)](docs/layouts/timeline.png) | [![Framed Evidence and Critique](docs/layouts/reading.png)](docs/layouts/reading.png) |
 
 **Try this request**　Use Academic Blue for a 15-minute lab meeting. Check the experimental conditions against my notes, retain negative results, and close with the decision the group needs to make.
 

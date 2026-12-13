@@ -1,48 +1,67 @@
-# 生成可编辑的学术内容页
+# 生成可编辑的学术与申报演示页 · `compose.js` v2.0 API
 
-写生成脚本时从当前技能目录加载 [compose.js](../scripts/compose.js)。它只使用调用方传入的 PptxGenJS 实例。需要 Node.js 22+、生成项目中的 `pptxgenjs@4.0.1` 和 Python 的 `python-pptx==1.0.2`。这些依赖无需装进技能目录。
+写生成脚本时从当前技能目录加载 [`scripts/compose.js`](../scripts/compose.js)。它只使用调用方传入的 PptxGenJS 实例，输出 100% 原生可编辑的 PowerPoint 对象（Beamer Metropolis 理性极简顶栏 + 出版级衬线/无衬线混排字体）。
 
-## 调用
+需要 Node.js 22+、`pptxgenjs@4.0.1` 与 Python `python-pptx==1.0.2`。
 
-以下代码放入构建脚本。`skillDir` 指向已安装的 `lyceum` 目录。`pages` 是从材料整理出的页面对象数组，按论证顺序穿插在封面、章节页、复杂图示和结论之间。
+## 快速调用
 
 ```js
 const path = require('node:path');
 const PptxGenJS = require('pptxgenjs');
 
-async function build(skillDir, pages, output, theme) {
-  const { addContentSlide } = require(path.resolve(skillDir, 'scripts/compose.js'));
+async function build(skillDir, cover, pages, output, theme = 'academic-blue') {
+  const { addCoverSlide, addContentSlide } = require(path.resolve(skillDir, 'scripts/compose.js'));
   const deck = new PptxGenJS();
   deck.layout = 'LAYOUT_WIDE';
+  addCoverSlide(deck, cover, theme);
   for (const page of pages) addContentSlide(deck, page, theme);
   await deck.writeFile({ fileName: output });
 }
 ```
 
-构建完成后执行以下命令。`normalize_pptx.py` 用于本次新生成的文件，处理 PptxGenJS 4.0.1 的重复段落属性。用绝对路径替换示意路径。
+构建后务必执行规范化与质检：
 
 ```sh
 python "$SKILL_DIR/scripts/normalize_pptx.py" "$OUTPUT"
 python "$SKILL_DIR/scripts/qa_check.py" "$OUTPUT" --academic --info
 ```
 
-## 根据材料选择页面对象
+## 主题与字体预设
 
-每页提供 `kind`、章节短名 `section`、研究判断或问题 `title`、一句前提 `context`、证据的含义或限制 `reading` 和可核对的短引 `source`。额外的 `notes` 保存计算、长引文定位、条件和不确定性。各字段使用真实材料。只有在确实存在这些信息、画布是宽屏且模板允许时才调用对应布局。
+`theme` 参数既可直接传主题名字符串，也可传覆盖对象 `{ preset: 'blueprint-teal', fontPreset: 'office-classic', accent: '00675F' }`：
 
-| kind | 额外字段 | 数据和取舍 |
+- **内置主题 (`THEMES`)**：`academic-blue`（默认）、`navy-gold`、`academy-blue`、`classic-crimson`、`blueprint-teal`、`slate-oxford`、`dossier-vermilion`、`forest-sage`、`midnight-lab`（也可从 `theme-index.md` 传入任意 6 位十六进制色值）。
+- **内置字体预设 (`FONT_PRESETS`)**：
+  - `editorial-serif`（默认）：标题 `Noto Serif SC SemiBold` + `Cambria`，正文/表格 `Noto Sans SC` + `Times New Roman`。
+  - `office-classic`（纯 Windows Office 零依赖）：标题 `STZhongsong`（华文中宋）+ `Cambria`，正文/表格 `Microsoft YaHei` + `Times New Roman`。
+  - `modern-sans`（纯无衬线）：标题 `Noto Sans SC Medium` + `Arial`，正文/表格 `Noto Sans SC` + `Calibri`。
+
+## 八大原生可编辑版式
+
+### 1. 封面页：`addCoverSlide(deck, cover, theme)`
+
+| 字段 | 必填 | 说明 |
 |---|---|---|
-| `chart` | `type` 为 `column` 或 `line`，`metric` 含单位，`labels` 字符串数组，`series` 为 `{name, values}` 数组，`detail` 为图旁解释，可选 `format` 数值格式 | 原生图表与嵌入工作簿，2–8 个短类别和 1–2 个系列。数值须有限且逐项匹配，保留原始数值到备注。等距时间或类别才适合折线。已有百分数用 `0.0` 加标题单位，比例值可用 `0.0%`。 |
-| `table` | `rows` 为等长字符串数组的数组。可选 `numeric` 为从 0 起的数字列索引数组，`widths` 为各列相对宽度，`highlight` 为从 1 起的数据行号 | 原生表格，2–6 列，表头加 2–5 行。列头写单位，数值右对齐。超长时保留核心比较，把完整表放到备份页。 |
-| `process` | `steps` 为 3 或 4 个 `{name, detail}` 对象 | 描述有方向的步骤。标题栏用短动词或对象，下面解释操作与约束。并行、回路、复杂结构应另画专用图。 |
-| `reading` | `label` 和 `passage` 放原始材料或准确转述，`comment` 和 `detail` 放解释 | 可编辑的双栏文本，适合史料、访谈、理论比较和论文细读。转述不得冒充直接引语。 |
+| `title`, `subtitle` | 是 | 主标题（34 pt 衬线）与副标题（16 pt） |
+| `category` | 否 | 顶部眉标（如 `科研项目申报 · 开题汇报` 或 `ICML 2020 · 论文精读`） |
+| `cardTitle`, `highlights` | 否 | 右侧 3 点摘要卡：`[{ label, value }]`（最多 3 条） |
+| `authors`, `meta`, `venue` | 否 | 底部结构化元信息带（汇报人/作者、单位/关键词、会议/基金信息） |
 
-主题参数接受 `paper/ink/accent/soft/muted/rule/contrast` 六位十六进制色值与 `cjk/latin` 字体名。默认学术蓝白。`accent` 对应主强调色（学术蓝白的 `P_MID`），`contrast` 对应比较色（学术蓝白的 `ACCENT`）。切换主题时从主题索引和所选场景的配色表传入完整参数，包括深色主题的正文、浅色文字和图表对比色。
+### 2. 内容页：`addContentSlide(deck, page, theme)`
 
-`wrapCjk(text, widthInches, sizePt)` 也可单独用于自定义页面。它按词切分中英文混排，尽量保留连字符术语、数字及常用单位。遇到过长文本，优先缩短、分栏或拆页。禁止静默裁切。未覆盖的专业单位和字体替换仍须在实际渲染中核对。
+公共字段：`section`（顶栏左）、`title`、`context`（前提说明）、`reading`（底部结论条）、`source`（左下出处）；可选：`runningHeader`（顶栏右短名）、`pageNumber`（右下页码如 `03 / 09`）、`readingTag`（结论条左标签，默认 `核心结论`）、`role`（如 `closing`）、`notes`。
 
-## 质检提示
+| `kind` | 专有字段 | 适用场景与视觉特征 |
+|---|---|---|
+| `chart` | `type` (`column`/`line`), `metric`, `labels` (2–8), `series` (1–3 `{name, values}`), `detail`, 可选 `kpi: {value, label}`, `minVal`, `maxVal`, `format`, `detailTitle` | 消融/主实验/预研曲线与柱图；左主图 + 右侧带顶部色条的 KPI 与定量解读面板 |
+| `table` | `rows` (3–7 行 × 2–6 列), 可选 `tableTitle`, `widths`, `numeric`, `highlight`, `detail`, `kpi` | LaTeX `booktabs` 规范三线表；提供 `detail`/`kpi` 时自动切换左表右分析双栏布局 |
+| `process` | `steps` (3–4 个 `{name, detail, notation?}`), 可选 `focusStep` (0 起索引) | 方法步骤/系统管线；带 `01–04` 编号、斜体数学符号标注与方向箭头 |
+| `reading` | `label`, `passage`, `comment`, `detail` | 文献精读、实验协议、局限剖析与讨论页；左色条证据卡 + 右描边评述卡 |
+| `roadmap` | `stages` (3–5 个 `{step?, notation?, name, detail, kind?: 'baseline'\|'proposed'}`), 可选 `planB: {label, detail, afterIndex?}`, `baselineLabel`, `proposedLabel` | **项目申报 / 开题技术路线图**；实线区分已有基础，虚线赭红标注核心创新与 Plan B 降级分支 |
+| `timeline` | `periods` (3–8), `tasks` (3–6 `{name, start, span, kind?: 'core'\|'innovation'\|'milestone', deliverable?}`), 可选 `milestones: [{col, label}]`, `taskColumnLabel` | **项目研究计划甘特图**；原生可拖拽阶段条 + 底部菱形关键节点轨道 |
+| `questions` | `umbrella`, `items` (2–3 个 `{code, title, detail, criterion?}`), 可选 `umbrellaLabel` | **科学问题拆解 / 核心创新点矩阵**；总问题横条经箭头拆解为 2–3 张带验证判据的编号卡 |
 
-`--academic --info` 分开计量表格内外文字，提醒检查图表的解释、备注和过小的单元格字体。`interpretation` 与 `chart-notes` 是复核提示，不会阻止导出。原文细读和推导页可在备注写 `Lyceum role: reading` 或 `Lyceum role: derivation`，保留内容密度检查并免去强行加图的建议。仍须检查证据本身。
+## 辅助工具：`wrapCjk(text, widthInches, sizePt)`
 
-对现有文件只改内容时保留原生对象，避免为了使用此助手重建整份稿件。图表工作簿被手工编辑后，标题、旁注和讲者备注需重新核对。
+按中文词界与保护正则切分混排文本，保持数字+单位（`136.8 s`、`+71.9 pp`）、公式片段（`λ = 0`、`τ = 0.10`）、括号与连字符术语不断裂，禁止标点或右括号单独落于行首，超宽则抛出 `RangeError` 而不是静默裁切。

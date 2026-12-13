@@ -1,11 +1,13 @@
 {
   "name": "academic-ppt",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Editable academic PPT examples and quality checks",
+  "description": "Editable academic PPT engine (Beamer Metropolis chrome, editorial serif/sans typography) and quality checks",
   "scripts": {
     "build": "node examples/group-meeting-demo/build_demo.js",
+    "build:proposal": "node examples/proposal-demo/build_proposal_demo.js",
     "qa": "node scripts/py.js skills/lyceum/scripts/qa_check.py examples/group-meeting-demo/group-meeting-demo.pptx --academic",
+    "qa:proposal": "node scripts/py.js skills/lyceum/scripts/qa_check.py examples/proposal-demo/proposal-demo.pptx --academic",
     "test": "node --test examples/qa-selftest/compose.test.js && node scripts/py.js -m unittest discover -s examples/qa-selftest -p test_*.py -v"
   },
   "dependencies": {

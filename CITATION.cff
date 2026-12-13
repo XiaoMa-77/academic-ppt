@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+title: "Academic PPT (Lyceum): Editable Academic Presentation Engine for AI Agents"
+message: "If you use this software in your research presentations or workflows, please cite it using the metadata below."
+type: software
+authors:
+  - alias: XiaoMa-77
+    family-names: Xiaoma
+repository-code: "https://github.com/XiaoMa-77/academic-ppt"
+url: "https://github.com/XiaoMa-77/academic-ppt"
+license: MIT
+version: "1.2.0"
+date-released: "2026-12-13"
+keywords:
+  - academic-presentations
+  - powerpoint
+  - pptx
+  - ai-agents
+  - slide-generation

@@ -6,6 +6,10 @@
 
 原名 Lyceum · 吕克昂。保留 `lyceum` 技能入口，已有安装和调用方式兼容。
 
+[![Quality CI](https://github.com/XiaoMa-77/academic-ppt/actions/workflows/quality.yml/badge.svg)](https://github.com/XiaoMa-77/academic-ppt/actions/workflows/quality.yml)
+[![Release](https://img.shields.io/github/v/release/XiaoMa-77/academic-ppt)](https://github.com/XiaoMa-77/academic-ppt/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [设计文档](DESIGN.md) · [MIT](LICENSE)
 
 </div>

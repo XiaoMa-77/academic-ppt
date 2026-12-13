@@ -6,6 +6,10 @@
 
 Formerly Lyceum. The `lyceum` skill name and installation path remain compatible.
 
+[![Quality CI](https://github.com/XiaoMa-77/academic-ppt/actions/workflows/quality.yml/badge.svg)](https://github.com/XiaoMa-77/academic-ppt/actions/workflows/quality.yml)
+[![Release](https://img.shields.io/github/v/release/XiaoMa-77/academic-ppt)](https://github.com/XiaoMa-77/academic-ppt/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 [English](README.md) · [简体中文](README.zh-CN.md) · [Design](DESIGN.md) · [MIT](LICENSE)
 
 </div>
